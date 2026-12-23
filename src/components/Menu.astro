@@ -1,0 +1,8 @@
+---
+import { menu } from '../content/site';
+---
+<header class="menu dark" data-nav>
+  <nav class="wrap" aria-label="Main">
+    {menu.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+</header>

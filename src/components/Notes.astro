@@ -1,0 +1,22 @@
+---
+import { notes } from '../content/site';
+---
+<section class="panel notes" id="notes" data-panel>
+  <div class="wrap">
+    <div class="notes-top">
+      <div>
+        <h2 data-reveal>{notes.heading}</h2>
+        <p data-reveal>{notes.intro}</p>
+      </div>
+      <div class="dots-book" data-slot="book" role="img" aria-label="Dots arranged as an open book"></div>
+    </div>
+    <ul>
+      {notes.items.map((note) => (
+        <li data-reveal>
+          <a href={note.file} target="_blank" rel="noopener">{note.title}</a>
+          <p>{note.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

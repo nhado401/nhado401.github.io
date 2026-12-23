@@ -1,0 +1,27 @@
+---
+import { person, pattern } from '../content/site';
+---
+<section class="panel hero dark" aria-label="Introduction" data-panel data-dark>
+  <div class="wrap hero-row">
+    <div class="hero-text">
+      <h1>{person.name}</h1>
+      <p class="hero-title">{person.title}</p>
+      <p class="hero-tagline">{person.tagline}</p>
+      <div class="hero-buttons">
+        <a class="button solid" href={person.resume} target="_blank" rel="noopener">Resume</a>
+        <a class="button" href="#contact">Contact</a>
+      </div>
+      <div class="hero-links">
+        <a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={person.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-pattern" data-pattern={JSON.stringify(pattern)}>
+      <div class="dots-hero" data-slot="hero" role="img" aria-label={pattern[0].alt}></div>
+      <div class="hero-play">
+        <button class="button gold" type="button" data-next>{pattern[0].button}</button>
+        <p aria-live="polite" data-say>{pattern[0].text}</p>
+      </div>
+    </div>
+  </div>
+</section>

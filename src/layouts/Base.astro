@@ -1,0 +1,43 @@
+---
+import '@fontsource/be-vietnam-pro/latin-400.css';
+import '@fontsource/be-vietnam-pro/latin-600.css';
+import '@fontsource/be-vietnam-pro/latin-700.css';
+import '../styles/global.css';
+import { person } from '../content/site';
+
+const { title = `${person.name} | ${person.title}`, index = true } = Astro.props;
+const url = new URL('/', Astro.site).href;
+const image = new URL('/share.png', Astro.site).href;
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: person.title,
+  url,
+  sameAs: [person.linkedin, person.github],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={person.description} />
+    <meta name="theme-color" content="#0b2545" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {index ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={`${person.name} | ${person.title}`} />
+    <meta property="og:description" content={person.description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {index && <script is:inline type="application/ld+json" set:html={JSON.stringify(about)} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

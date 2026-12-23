@@ -1,0 +1,33 @@
+---
+import att from '../assets/att.svg';
+import gatech from '../assets/georgia-tech.svg';
+import ucla from '../assets/ucla.png';
+
+const { place } = Astro.props;
+const logo = { att, gatech, ucla }[place.logo];
+const dark = place.id === 'gatech';
+---
+<section class:list={['panel', place.id, { dark }]} id={place.id} data-panel data-dark={dark ? '' : undefined}>
+  <div class="wrap place-row">
+    <div class="place-side">
+      <div data-reveal>
+        <h2 class="place-logo"><img src={logo.src} alt={place.name} width={logo.width} height={logo.height} style={`width: ${place.logoWidth}px`} /></h2>
+        <p class="place-role">{place.role}</p>
+        <p class="place-dates">{place.dates}</p>
+      </div>
+      <div class="dots-place" data-slot={place.dots} role="img" aria-label={place.dotsAlt}></div>
+    </div>
+    <div class="place-main">
+      <h3 class="headline" data-reveal>{place.headline}</h3>
+      <p class="summary" data-reveal>{place.summary}</p>
+      <div class="results">
+        {place.results.map((result) => (
+          <div data-reveal>
+            <h3>{result.value}</h3>
+            <p>{result.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

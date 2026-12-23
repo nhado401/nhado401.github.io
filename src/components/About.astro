@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+import { about } from '../content/site';
+---
+<section class="panel" id="about" data-panel>
+  <div class="wrap about-row">
+    <div class="about-photo" data-slot="ring">
+      <Image src={photo} alt={about.photoAlt} widths={[320, 640]} sizes="(max-width: 480px) 62vw, 292px" loading="eager" data-reveal />
+    </div>
+    <div class="about-text">
+      <h2 data-reveal>{about.heading}</h2>
+      {about.paragraphs.map((text) => <p data-reveal>{text}</p>)}
+    </div>
+  </div>
+</section>

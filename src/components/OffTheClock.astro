@@ -1,0 +1,23 @@
+---
+import { offTheClock, person } from '../content/site';
+---
+<section class="panel life" id="life" data-panel>
+  <div class="wrap life-row">
+    <div class="life-text">
+      <h2 data-reveal>{offTheClock.heading}</h2>
+      <p data-reveal>{offTheClock.text}</p>
+      <div data-reveal><a href={person.blog} target="_blank" rel="noopener">{offTheClock.link}</a></div>
+    </div>
+    <div class="dots-life" data-slot="play" role="img" aria-label={offTheClock.dotsAlt}></div>
+  </div>
+  <footer class="dark" id="contact" data-dark>
+    <div class="wrap footer-row">
+      <a class="footer-email" href={`mailto:${person.email}`}>{person.email}</a>
+      <div>
+        <a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={person.github} target="_blank" rel="noopener">GitHub</a>
+        <span>{person.location}</span>
+      </div>
+    </div>
+  </footer>
+</section>
