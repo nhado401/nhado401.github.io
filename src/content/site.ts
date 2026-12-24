@@ -47,7 +47,7 @@ export const pattern = [
 
 export const about = {
   heading: 'About me',
-  photoAlt: 'Nha Do smiling in front of a brick wall',
+  photoAlt: 'Nha Do smiling',
   paragraphs: [
     'I build scalable, automated systems that turn fragmented data into reliable products. My work covers the whole path, from cloud pipelines to AI agents, and supports decisions across a Fortune 50 company.',
     'I started in electrical engineering at UCLA. Today I’m also pursuing a master’s in computer science at Georgia Tech, focused on machine learning and AI systems.',
